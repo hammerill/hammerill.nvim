@@ -14,3 +14,6 @@ vim.opt.smarttab = true
 -- Relative numbers view
 vim.opt.number = true
 vim.opt.relativenumber = true
+
+-- Avoid Ctrl-A / Ctrl-X inversing in cases like "2026-05-31"
+vim.opt.nrformats:append("blank")
