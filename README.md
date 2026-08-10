@@ -14,7 +14,7 @@ But still, I leave the old guide-like readme for ya and for the educating purpos
 
 ## Get Started
 
-1. Install the [latest release of Neovim](https://github.com/neovim/neovim) so that the `nvim` command will work.
+1. Install [Neovim v0.12.3]([https://github.com/neovim/neovim](https://github.com/neovim/neovim/releases#release-v0.12.3)) so that the `nvim` command will work and it's the version compatible with our plugins.
 
 2. Install various utils, notably language analyzers:
 
