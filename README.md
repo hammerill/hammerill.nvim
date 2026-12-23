@@ -22,6 +22,11 @@ But still, I leave the old guide-like readme for ya and for the educating purpos
 # Required for Telescope
 your_pkg_manager install ripgrep
 
+# Required for Treesitter to build its parsers (v0.26.1+, NOT from npm;
+# or grab the binary from https://github.com/tree-sitter/tree-sitter/releases).
+# Also needs a C compiler (gcc/clang), `curl` and `tar`
+your_pkg_manager install tree-sitter-cli
+
 # Needed for system copy/paste
 your_pkg_manager install wl-clipboard # For Wayland. `xclip` for X11
 
@@ -56,6 +61,8 @@ git clone https://github.com/hammerill/hammerill.nvim ~/.config/nvim
 ```bash
 nvim --headless "+Lazy! sync" +qa
 ```
+
+Treesitter parsers are built in the background on the first normal launch, so give it a moment (`:checkhealth nvim-treesitter` shows what's installed).
 
 Cool, now we share the same CLI editor.
 
