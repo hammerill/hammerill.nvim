@@ -4,7 +4,9 @@ return {
   "hrsh7th/nvim-cmp",                                   -- Autocompletion
   {
     "nvim-treesitter/nvim-treesitter",                  -- Semantic syntax highlighting
-    branch = "master",
+    branch = "main",
+    lazy = false,                                       -- Doesn't support lazy-loading
+    build = ":TSUpdate",
   },
   "tpope/vim-fugitive",                                 -- Git commands from editor
   "lewis6991/gitsigns.nvim",                            -- Git signs on the left

@@ -11,14 +11,19 @@ require("gitsigns").setup()
 require("nvim-tree").setup()
 
 -- Load Treesitter syntax highlighter
-require("nvim-treesitter.configs").setup({
-  ensure_installed = {
-    "c", "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline",
-    "bash", "cpp", "cmake", "python", "html", "css", "javascript", "typescript",
-  },
-  highlight = {
-    enable = true,
-  },
+-- (`main` branch: installs parsers with the `tree-sitter` CLI, highlighting
+-- is Neovim's own and must be started per buffer)
+require("nvim-treesitter").install({
+  "c", "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline",
+  "bash", "cpp", "cmake", "python", "html", "css", "javascript", "typescript",
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("user_treesitter", { clear = true }),
+  callback = function(args)
+    -- Fails quietly for filetypes without a parser, which keep regex syntax
+    pcall(vim.treesitter.start, args.buf)
+  end,
 })
 
 -- Load autocompletion plugin
